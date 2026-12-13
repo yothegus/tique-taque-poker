@@ -1,0 +1,15 @@
+{
+  // Tique-Taque Poker: a página do jogo (public/) e o servidor das mesas online (src/).
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "tique-taque-poker",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-12-01",
+  // Antes de publicar, copia as regras do jogo da página para o servidor, para os dois usarem o mesmo código.
+  "build": { "command": "node scripts/extrair-motor.mjs" },
+  // Arquivos estáticos (página, sons) saem direto; só /api/... passa pelo servidor.
+  "assets": { "directory": "./public" },
+  // Cada mesa é um Durable Object: uma sala com estado próprio. O plano gratuito aceita os de armazenamento SQLite.
+  "durable_objects": { "bindings": [{ "name": "MESA", "class_name": "Mesa" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Mesa"] }],
+  "observability": { "enabled": true }
+}

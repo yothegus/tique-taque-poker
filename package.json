@@ -1,0 +1,16 @@
+{
+  "name": "tique-taque-poker",
+  "version": "1.0.0",
+  "description": "Tique-Taque Poker: pôquer com jogo da velha, para 2 ou 4 jogadores, com mesas online",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "build": "node scripts/extrair-motor.mjs",
+    "test": "node scripts/extrair-motor.mjs && node test/mesa.test.mjs"
+  },
+  "devDependencies": {
+    "wrangler": "^4.172.1"
+  },
+  "type": "module",
+  "private": true
+}
